@@ -2,6 +2,8 @@
 
 > **A welcoming 101 space for Asexual, Aromantic, & AroAce identities.**
 
+**Live Site:** [agentlespace101.vercel.app](https://agentlespace101.vercel.app/)
+
 AgentleSpace101 is a beginner-friendly, calm, self-paced React web application with zero logins, zero backend databases, and zero timers or stressful gamification.
 
 ## Features
@@ -12,13 +14,21 @@ AgentleSpace101 is a beginner-friendly, calm, self-paced React web application w
   - Interactive **Myth vs. Truth** flip/reveal cards + keyboard Left/Right arrow navigation.
   - Untimed **101 Practice Quiz** with soft pastel A/B/C/D cards and warm, non-punitive explanations.
 - **Explore Your Spectrum**: 6-question untimed dual-axis self-reflection (romantic & sexual attraction measured independently) mapping to 5 supportive, non-diagnostic outcome cards.
-- **Curiosity Corner Chat Widget**: Floating session-persistent helper powered by **Gemini 4 Neon** (configurable via `.env`), with warm built-in fallback replies when no API key is configured.
+- **Curiosity Corner Chat Widget**: Floating session-persistent helper powered by **Gemini** via a secure Vercel serverless proxy (`api/chat.js`), with warm built-in fallback replies when no API key is configured.
 
 ## Quick Start
+
+Install dependencies and run the frontend locally:
 
 ```bash
 npm install
 npm run dev
+```
+
+To test locally **with** the `/api/chat` serverless proxy:
+
+```bash
+npx vercel dev
 ```
 
 To build for production:
@@ -27,14 +37,24 @@ To build for production:
 npm run build
 ```
 
-## Connecting Gemini 3.8 Flash (Optional)
+## Connecting Gemini (Serverless Proxy)
 
-Copy `.env.example` to `.env`:
+Requests from Curiosity Corner are routed through `api/chat.js` so your API key stays server-side and is never exposed in the browser. The proxy is configured with `maxOutputTokens: 2048` and `thinkingLevel: 'LOW'` for complete, responsive replies.
+
+### Local Setup
+
+Copy `.env.example` to `.env` (already ignored by `.gitignore`):
 
 ```bash
 cp .env.example .env
 ```
 
-- **Local prototyping**: Set `VITE_GEMINI_API_KEY` (and optionally `VITE_GEMINI_MODEL=gemini-4-neon`).
-- **Production**: Set `VITE_GEMINI_PROXY_URL=/api/chat` to forward requests through your own serverless backend proxy without exposing API keys in the browser.
-- **Zero-config fallback**: Without either variable set, the chat widget automatically uses tailored built-in 101 responses.
+### Production Setup (Vercel)
+
+Add the following variables under **Project Settings → Environment Variables** (Production):
+
+- `GEMINI_API_KEY` — Your Google AI Studio API key (Secret)
+- `GEMINI_MODEL` — Model name (e.g., `gemini-3.8-flash`)
+- `VITE_GEMINI_PROXY_URL` — Proxy endpoint (`/api/chat`)
+
+Without these variables configured, the chat widget automatically falls back to tailored built-in 101 responses.
