@@ -27,7 +27,7 @@ To build for production:
 npm run build
 ```
 
-## Connecting Gemini 4 Neon (Optional)
+## Connecting Gemini 3.8 Flash (Optional)
 
 Copy `.env.example` to `.env`:
 
