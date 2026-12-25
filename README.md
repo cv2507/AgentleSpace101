@@ -2,7 +2,7 @@
 
 > **A welcoming 101 space for Asexual, Aromantic, & AroAce identities.**
 
-**Live Site:** [agentlespace101.vercel.app](https://agentlespace101.vercel.app/)
+**Live Site:** [agentlespace101.vercel.app](https://agentlespace101.vercel.app/) · **Documentation:** [PRD.md](./PRD.md)
 
 AgentleSpace101 is a beginner-friendly, calm, self-paced React web application with zero logins, zero backend databases, and zero timers or stressful gamification.
 
@@ -58,3 +58,8 @@ Add the following variables under **Project Settings → Environment Variables**
 - `VITE_GEMINI_PROXY_URL` — Proxy endpoint (`/api/chat`)
 
 Without these variables configured, the chat widget automatically falls back to tailored built-in 101 responses.
+
+## Documentation
+
+- **[App Specification & PRD (Markdown)](./PRD.md)** — Product vision, user personas, functional requirements, URL routing, serverless architecture, and roadmap.
+- **[App Specification & PRD (PDF)](./docs/AgentleSpace101_App_Specification_PRD.pdf)** — Formatted PDF version for offline reading and portfolio sharing.
