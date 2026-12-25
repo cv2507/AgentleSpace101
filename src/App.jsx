@@ -28,10 +28,41 @@ const VIEW_LABELS = {
   spectrum: 'Explore Your Spectrum',
 };
 
+const VIEW_PATHS = {
+  home: '/',
+  asexual: '/asexual-101',
+  aromantic: '/aromantic-101',
+  aroace: '/aroace-101',
+  spectrum: '/explore',
+};
+
+const PATH_TO_VIEW = {
+  '/': 'home',
+  '/asexual-101': 'asexual',
+  '/aromantic-101': 'aromantic',
+  '/aroace-101': 'aroace',
+  '/explore': 'spectrum',
+};
+
+const VIEW_TITLES = {
+  home: 'AgentleSpace101: Asexual, Aromantic, & AroAce 101',
+  asexual: 'Asexual 101 | AgentleSpace101',
+  aromantic: 'Aromantic 101 | AgentleSpace101',
+  aroace: 'AroAce 101 | AgentleSpace101',
+  spectrum: 'Explore Your Spectrum | AgentleSpace101',
+};
+
+function getViewFromPath(pathname) {
+  const normalized = pathname.replace(/\/+$/, '') || '/';
+  return PATH_TO_VIEW[normalized] || 'home';
+}
+
 const SESSION_STORAGE_KEY = 'agentlespace101_completed';
 
 export default function App() {
-  const [activeView, setActiveView] = useState('home');
+  const [activeView, setActiveView] = useState(() =>
+    getViewFromPath(window.location.pathname)
+  );
   const [completedModules, setCompletedModules] = useState(() => {
     try {
       const saved = window.sessionStorage.getItem(SESSION_STORAGE_KEY);
@@ -52,8 +83,26 @@ export default function App() {
     }
   }, [completedModules]);
 
+  useEffect(() => {
+    document.title = VIEW_TITLES[activeView] || VIEW_TITLES.home;
+  }, [activeView]);
+
+  useEffect(() => {
+    const handlePopState = () => {
+      setActiveView(getViewFromPath(window.location.pathname));
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+  }, []);
+
   const handleNavigate = useCallback((viewId) => {
-    setActiveView(viewId);
+    const nextView = VIEW_PATHS[viewId] ? viewId : 'home';
+    const nextPath = VIEW_PATHS[nextView];
+    if (window.location.pathname !== nextPath) {
+      window.history.pushState({}, '', nextPath);
+    }
+    setActiveView(nextView);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, []);
 

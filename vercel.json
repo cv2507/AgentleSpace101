@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    { "source": "/asexual-101", "destination": "/index.html" },
+    { "source": "/aromantic-101", "destination": "/index.html" },
+    { "source": "/aroace-101", "destination": "/index.html" },
+    { "source": "/explore", "destination": "/index.html" }
+  ]
+}
