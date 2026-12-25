@@ -2,7 +2,7 @@
 
 > **A welcoming 101 space for Asexual, Aromantic, & AroAce identities.**
 
-**Live Site:** [agentlespace101.vercel.app](https://agentlespace101.vercel.app/) · **Documentation:** [PRD.md](./PRD.md)
+**Live Site:** [agentlespace101.vercel.app](https://agentlespace101.vercel.app/) · **Documentation:** [PRD.md](./PRD.md) | [PDF](./docs/AgentleSpace101_App_Specification_PRD.pdf)
 
 AgentleSpace101 is a beginner-friendly, calm, self-paced React web application with zero logins, zero backend databases, and zero timers or stressful gamification.
 
